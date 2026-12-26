@@ -1,0 +1,9 @@
+.contact > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.contact {
+  text-align: center;
+  border-bottom: 0;
+  background: radial-gradient(ellipse at 50% 70%, var(--green-glow-30), transparent 62%);
+}

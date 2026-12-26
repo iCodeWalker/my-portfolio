@@ -1,0 +1,104 @@
+.footer-strip {
+  --disc: clamp(52px, 6vw, 90px);
+  --email-gap: 18px;
+  --email-slide: 680ms cubic-bezier(0.42, 0, 0.22, 1);
+  position: relative;
+  isolation: isolate;
+  padding: 56px 20px 28px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 52% 115% at 50% 100%, var(--green-deep-60), transparent 78%),
+    linear-gradient(var(--page), var(--footer-bg) 45%);
+}
+.footer-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--white-7) 1px, transparent 1px) center/160px 100%;
+  mask-image: radial-gradient(ellipse 55% 100% at bottom, var(--black), transparent);
+}
+.footer-strip nav {
+  display: grid;
+  grid-template-columns: repeat(2, var(--disc)) minmax(0, 405px) repeat(2, var(--disc));
+  justify-content: center;
+  gap: clamp(12px, 1.8vw, 27px);
+}
+.footer-strip a {
+  height: var(--disc);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--white-8);
+  background: linear-gradient(var(--white-7), var(--white-14));
+  backdrop-filter: blur(16px);
+  color: var(--footer-text);
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: -0.04em;
+  transition:
+    transform 0.25s,
+    background-color 0.25s;
+}
+.footer-strip a:is(:hover, :focus-visible) {
+  transform: translateY(-4px);
+  background-color: var(--green-light-13);
+  color: var(--mint);
+}
+.footer-strip :is(img, svg) {
+  width: 32%;
+  height: auto;
+}
+.footer-strip img {
+  filter: brightness(0) invert(0.88);
+}
+.footer-email {
+  overflow: hidden;
+}
+// Respect the site's explicit motion opt-in even when the OS reduces motion.
+body:has(.motion-toggle[aria-pressed='true']) .footer-strip {
+  .footer-email span {
+    transition: transform 400ms ease 200ms, opacity 240ms ease 200ms !important;
+  }
+  .footer-email:is(:hover, :focus-visible) span {
+    transition-delay: 0ms !important;
+  }
+  .footer-address {
+    transition: transform var(--email-slide), color 360ms ease !important;
+  }
+}
+.footer-strip .footer-email:is(:hover, :focus-visible) {
+  transform: none;
+  span {
+    transform: translateY(calc(-50% - var(--disc) / 2));
+    opacity: 0;
+  }
+}
+.footer-address {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: var(--email-gap) auto 0;
+  color: var(--footer-text);
+  font-size: clamp(15px, 1.2vw, 18px);
+  user-select: all;
+}
+.footer-strip nav:has(.footer-email:is(:hover, :focus-visible)) + .footer-address {
+  transform: translateY(calc(-50% - var(--email-gap) - var(--disc) / 2));
+  pointer-events: none;
+  color: var(--mint);
+}
+.footer-strip small {
+  display: block;
+  margin-top: clamp(60px, 8vw, 135px);
+  color: var(--copyright);
+}
+@media (max-width: 620px) {
+  .footer-strip nav {
+    grid-template-columns: repeat(4, var(--disc));
+    gap: 14px;
+  }
+  .footer-email {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}

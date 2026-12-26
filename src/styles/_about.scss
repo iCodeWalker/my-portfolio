@@ -1,0 +1,232 @@
+.about {
+  background: var(--black);
+  padding: 100px max(24px, calc((100% - 1000px) / 2));
+  color: var(--white);
+  display: grid;
+  gap: 24px;
+}
+.about h2,
+.about h3 {
+  font:
+    400 36px/40px VT323,
+    monospace;
+  letter-spacing: -0.025em;
+}
+.about h2 {
+  text-align: center;
+  font-size: 72px;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+.about-row {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+}
+.bio {
+  grid-template-columns: 2.44fr 1fr;
+}
+.career {
+  grid-template-columns: 1fr 2.44fr;
+}
+.about article,
+.portrait {
+  padding: 40px;
+  background: var(--surface);
+  border: 1px solid var(--white-4);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+}
+.about p {
+  font:
+    400 16px/1.75 'DM Sans',
+    sans-serif;
+  color: var(--white-64);
+  margin: 12px 0 0;
+}
+.about .portrait {
+  padding: 0;
+  background: radial-gradient(circle at 55% 32%, var(--portrait-sun), var(--portrait-rose) 75%);
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+.portrait svg {
+  width: 85%;
+  transition: transform 0.5s;
+}
+.portrait:hover svg {
+  transform: rotate(-6deg) scale(1.08);
+}
+.career-title,
+.roles {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.career-title a {
+  font-size: 14px;
+}
+.career h3 {
+  margin-bottom: 40px;
+}
+.milestone {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: stretch;
+  text-align: left;
+  color: var(--white);
+  font: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+}
+button.milestone {
+  cursor: pointer;
+}
+.milestone small {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--white-52);
+}
+.milestone strong {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 0 6px 6px 0;
+}
+.milestone small:first-child:after {
+  content: '';
+  display: block;
+  height: 10px;
+  margin: 16px 0 20px;
+  background:
+    radial-gradient(circle at 5px center, var(--silver) 4px, transparent 4.5px),
+    linear-gradient(var(--white-10), var(--white-10)) center/100% 1px no-repeat;
+}
+.milestone:is(:hover, [aria-expanded='true']) strong,
+.career-title a:hover {
+  color: var(--mint);
+}
+.craft article {
+  display: flex;
+  flex-direction: column;
+  min-height: 430px;
+}
+.blueprint {
+  margin-top: auto;
+  color: var(--wire);
+  filter: drop-shadow(0 0 8px var(--wire-glow-60));
+  transition: transform 0.6s;
+}
+.craft article:hover .blueprint {
+  transform: translateY(-8px);
+}
+.craft article:last-child {
+  background: radial-gradient(ellipse at bottom, var(--deck-bg), var(--surface) 75%);
+}
+.tool-deck {
+  margin: auto -10px 0;
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  transform: rotate(-8deg);
+  padding: 40px 0 12px;
+}
+.tool-deck li {
+  font:
+    28px VT323,
+    monospace;
+  background: var(--lilac);
+  color: var(--deck-ink);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 4px var(--deck-shadow);
+  transition: transform 0.3s;
+}
+.tool-deck li:nth-child(3n) {
+  background: var(--apricot);
+}
+.tool-deck li:nth-child(3n + 1) {
+  background: var(--seafoam);
+}
+.tool-deck li:hover {
+  transform: translateY(-6px);
+}
+@media (max-width: 980px) {
+  .about article {
+    padding: 24px;
+  }
+  .career {
+    grid-template-columns: 1fr 2.6fr;
+  }
+  .milestone small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 809px) {
+  .about {
+    padding: 64px 16px;
+    gap: 16px;
+  }
+  .about h2 {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+  .about-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .about article,
+  .portrait {
+    border-radius: 24px;
+  }
+  .portrait {
+    grid-row: 1;
+    height: 270px;
+  }
+  .portrait svg {
+    max-width: 260px;
+  }
+  .career h3 {
+    margin-bottom: 24px;
+    font-size: clamp(22px, 6vw, 34px);
+  }
+  .roles {
+    display: block;
+  }
+  .milestone {
+    width: 100%;
+    padding: 0 0 24px 22px;
+    border-left: 1px solid var(--white-14);
+    position: relative;
+  }
+  .milestone:last-child {
+    padding-bottom: 0;
+  }
+  .milestone small:first-child:after {
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 10px;
+    margin: 0;
+  }
+  .craft article {
+    min-height: 360px;
+  }
+  .blueprint {
+    max-height: 240px;
+  }
+  .tool-deck li {
+    font-size: 22px;
+    padding: 8px;
+  }
+}
+
+.about {
+  padding-bottom: clamp(40px, 5vw, 64px);
+}

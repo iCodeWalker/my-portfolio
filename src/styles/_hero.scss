@@ -1,0 +1,137 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: clamp(800px, 100svh, 1000px);
+  background:
+    radial-gradient(ellipse 55% 65% at 50% 0%, var(--green-glow-40), transparent 80%), var(--page);
+  color: var(--white);
+  text-align: center;
+}
+.hero-disc {
+  position: absolute;
+  top: -376px;
+  left: 50%;
+  translate: -50% 0;
+  width: 480px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--green-gradient);
+  box-shadow: 0 12px 80px var(--green-halo-13);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-disc svg {
+  position: absolute;
+  width: 144px;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 100%;
+  transition: translate 0.5s;
+}
+.hero-disc:hover {
+  transform: translateY(132px);
+}
+.hero-disc:hover svg {
+  translate: -50% 0;
+}
+.hero-inner {
+  width: min(960px, 100% - 48px);
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.hero h1 {
+  margin: 0;
+  font:
+    400 clamp(128px, 14vw, 168px)/0.94 VT323,
+    monospace;
+  letter-spacing: -0.025em;
+}
+.hero-copy {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: var(--white-75);
+  margin: 0;
+  max-width: 850px;
+  text-wrap: balance;
+}
+.hero-contact {
+  font-size: 18px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 200px;
+  height: 56px;
+  border: 1px solid var(--white-8);
+  border-radius: 100px;
+  background: linear-gradient(var(--white-8), var(--white-16));
+  color: var(--white-86);
+}
+.hero-contact span {
+  transition: transform 0.25s;
+}
+.hero-contact:hover span {
+  transform: translate(4px, -3px);
+}
+
+@media (max-width: 809px) {
+  .hero-disc {
+    top: 100px;
+    width: 120px;
+  }
+  .hero-disc svg {
+    width: 100%;
+    translate: -50% 0;
+  }
+  .hero-disc:hover {
+    transform: none;
+  }
+  .hero-inner {
+    padding: 240px 0 84px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 19vw, 120px);
+  }
+  .intro-prefix {
+    font-size: 0;
+  }
+  .intro-prefix:after {
+    content: "I'm";
+    font-size: clamp(48px, 19vw, 120px);
+  }
+}
+.hero-inner > * {
+  animation: appear 0.8s both;
+  animation-delay: calc(var(--step, 0) * 100ms);
+}
+.hero-inner h1 {
+  --step: 1;
+}
+.hero-copy {
+  --step: 2;
+}
+.hero-contact {
+  --step: 3;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@media (forced-colors: none) {
+  .hero h1[data-selection] {
+    background: var(--selection-lines);
+    &::selection,
+    & *::selection {
+      background-color: transparent;
+    }
+  }
+}

@@ -1,0 +1,211 @@
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 300px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 67% 62%, var(--soft), transparent 72%),
+    linear-gradient(140deg, var(--slate), var(--deep));
+}
+.mint {
+  --accent: var(--mint-accent);
+  --soft: var(--mint-soft);
+  --deep: var(--mint-deep);
+}
+.violet {
+  --accent: var(--violet-accent);
+  --soft: var(--violet-soft);
+  --deep: var(--violet-deep);
+}
+.peach {
+  --accent: var(--peach-accent);
+  --soft: var(--peach-soft);
+  --deep: var(--peach-deep);
+}
+.blue {
+  --accent: var(--blue-accent);
+  --soft: var(--blue-soft);
+  --deep: var(--blue-deep);
+}
+.art-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--white-10) 1px, transparent 1px),
+    linear-gradient(90deg, var(--white-10) 1px, transparent 1px);
+  background-size: 27px 27px;
+  mask-image: linear-gradient(transparent, var(--black));
+}
+.mock {
+  width: min(72%, 325px);
+  min-width: 180px;
+  border: 1px solid var(--white-29);
+  border-radius: 14px;
+  background: var(--mock-surface);
+  box-shadow: 14px 24px 35px var(--mock-shadow-50);
+  transform: rotate(-7deg);
+  transition: transform 0.45s;
+}
+.mock-top {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+.mock-top i {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.mock-top span {
+  margin-left: auto;
+}
+.mock-body {
+  height: 145px;
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  position: relative;
+}
+.mock-body i {
+  display: block;
+  background: var(--accent);
+  border-radius: 5px;
+  opacity: 0.85;
+}
+.list .mock-body,
+.editor .mock-body {
+  flex-direction: column;
+}
+.list .mock-body i {
+  height: 28px;
+  background: linear-gradient(90deg, var(--accent) 12%, var(--mock-row) 12%);
+  border-radius: 6px;
+}
+.editor .mock-body i {
+  height: 7px;
+  width: calc(37% + var(--i) * 10%);
+  margin-left: calc(var(--i) * 5px);
+}
+.flow .mock-body {
+  align-items: center;
+  justify-content: center;
+}
+.flow .mock-body i {
+  width: 26%;
+  height: 36px;
+  transform: translateY(calc((var(--i) - 1) * 25px));
+}
+.flow .mock-body i:not(:last-child):after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+  right: -10px;
+  top: 50%;
+  transform: rotate(25deg);
+}
+.calendar .mock-body {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.calendar .mock-body i:nth-child(3n),
+.components .mock-body i:nth-child(3n) {
+  opacity: 0.23;
+}
+.route .mock-body {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 16px, var(--route-grid) 17px 19px),
+    repeating-linear-gradient(-39deg, transparent 0 24px, var(--route-street) 25px 27px);
+  justify-content: center;
+  align-items: center;
+}
+.route .mock-body i {
+  width: 22px;
+  height: 22px;
+  border-radius: 100%;
+  box-shadow: 0 0 0 5px var(--route-ring-25);
+  transform: translateY(calc((var(--i) - 1) * 26px));
+}
+.route .mock-body i:nth-child(2) {
+  width: 40%;
+  height: 4px;
+  border-radius: 2px;
+  transform: rotate(21deg);
+}
+.bars .mock-body,
+.player .mock-body {
+  align-items: end;
+}
+.bars .mock-body i {
+  flex: 1;
+  height: calc(19% + mod(var(--i) * 29%, 80%));
+}
+.player .mock-body {
+  align-items: center;
+  justify-content: center;
+}
+.player .mock-body i {
+  width: 10%;
+  height: calc(30% + var(--i) * 21%);
+  border-radius: 999px;
+}
+.components .mock-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 730px) {
+  .art {
+    min-height: 235px;
+  }
+}
+.project-image .art {
+  height: 100%;
+  min-height: 0;
+  background: radial-gradient(ellipse at center, var(--soft), var(--canvas) 75%);
+  filter: grayscale(0.65) brightness(0.55);
+}
+.project-image .art-grid {
+  display: none;
+}
+.project-image .mock {
+  width: 325px;
+  scale: #{'min(calc(82cqw / 325px),calc(78cqh / 190px))'};
+  transform: perspective(700px) rotateY(-16deg) rotateZ(-9deg);
+  box-shadow:
+    0 0 0 4px var(--bezel),
+    0 0 0 5px var(--secondary),
+    6px 10px 0 4px var(--edge),
+    15px 40px 65px var(--black-60);
+}
+.project-image :is(.route, .player) {
+  width: 180px;
+  height: 350px;
+  border-radius: 24px;
+  scale: #{'min(calc(68cqw / 180px),calc(91cqh / 350px))'};
+  background: var(--silver);
+  color: var(--device-ink);
+  overflow: hidden;
+}
+.project-image :is(.route, .player) .mock-top {
+  background: var(--device-bar);
+  padding: 22px 12px;
+}
+.project-image :is(.route, .player) .mock-body {
+  height: 285px;
+  background: var(--deep);
+}
+.project-panel.moving .art {
+  filter: grayscale(0.2) brightness(0.85);
+}
+.project-image .art {
+  transition: filter 0.45s;
+}
