@@ -27,7 +27,7 @@
   top: 0;
   height: 100dvh;
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 9px;
   padding: 9px;
   background: var(--frame);
@@ -184,7 +184,7 @@
 @media #{breakpoints.$compact-gallery} {
   .showcase {
     grid-template-columns: 1fr;
-    grid-template-rows: max(118px, calc(12.5vw + 48px), min(23dvh, 172px)) 1fr;
+    grid-template-rows: calc(48px + clamp(80px, min(29vw, 18dvh), 164px)) minmax(0, 1fr);
     padding: 6px;
     gap: 6px;
     --pad: 14px;

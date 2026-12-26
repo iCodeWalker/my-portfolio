@@ -1,5 +1,5 @@
 @use 'breakpoints';
-﻿.tile-panel {
+.tile-panel {
   container-type: size;
   .gallery-settings {
     z-index: 1;
@@ -10,7 +10,7 @@
   --gap: clamp(8px, 2.5cqw, 20px);
   position: absolute;
   inset: calc(var(--pad) + 30px) 0;
-  width: min(88cqw, 85cqh);
+  width: min(100% - 2 * var(--pad), 94cqw, 85cqh);
   margin-inline: auto;
   display: flex;
   gap: var(--gap);
@@ -26,6 +26,7 @@
 
 .tile-set {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
   padding-bottom: var(--gap);
 }
@@ -52,6 +53,7 @@
   display: grid;
   place-items: center;
   width: 100%;
+  min-width: 0;
   aspect-ratio: 1;
   border-radius: 6cqw;
   background: var(--tile-color);
@@ -172,6 +174,7 @@
     display: none;
   }
   .project-tiles {
+    --gap: clamp(8px, 1.5vw, 14px);
     inset: 8px 10px 40px;
     width: auto;
     overflow: auto hidden;

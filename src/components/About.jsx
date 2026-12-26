@@ -4,7 +4,7 @@ import { experience, featuredTools } from '../constants/experience';
 import { resume } from '../constants/site';
 
 export default function About() {
-  const [role, setRole] = useState(null);
+  const [activeCompany, setActiveCompany] = useState(null);
   return (
     <section id="about" className="about reveal" aria-labelledby="about-title">
       <h2 id="about-title">A bit about me</h2>
@@ -37,29 +37,39 @@ export default function About() {
           <div className="career-title">
             <h3>Work experience</h3>
             <a href={resume} target="_blank" rel="noreferrer">
-              Resume ?
+              Resume &#8599;
             </a>
           </div>
           <div className="roles">
-            {experience
-              .slice()
-              .reverse()
-              .map(([date, title, company, description]) => (
-                <button
-                  className="milestone"
-                  key={company}
-                  aria-expanded={role === description}
-                  onClick={() => setRole(role === description ? null : description)}
-                >
-                  <small>{date}</small>
-                  <strong>{title}</strong>
-                  <small>
-                    {company} {role === description ? '?' : '+'}
-                  </small>
-                </button>
-              ))}
+            {experience.map(([date, title, company, projects]) => {
+              const expanded = activeCompany === company;
+              return (
+                <React.Fragment key={company}>
+                  <button
+                    className="milestone"
+                    aria-expanded={expanded}
+                    onClick={() => setActiveCompany(expanded ? null : company)}
+                  >
+                    <small>{date}</small>
+                    <strong>{title}</strong>
+                    <small>
+                      {company} <span aria-hidden="true">{expanded ? '\u2212' : '+'}</span>
+                    </small>
+                  </button>
+                  {expanded && (
+                    <div className="role-detail">
+                      {projects.map(({ name, summary }) => (
+                        <div key={name}>
+                          <h4>{name}</h4>
+                          <p>{summary}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
           </div>
-          {role && <p className="role-detail">{role}</p>}
         </article>
       </div>
       <div className="about-row craft">

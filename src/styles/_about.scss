@@ -65,6 +65,26 @@
   align-items: baseline;
   justify-content: space-between;
 }
+.roles {
+  flex-wrap: wrap;
+}
+.role-detail {
+  order: 1;
+  flex: 0 0 100%;
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+
+  h4 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+}
 .career-title a {
   font-size: 14px;
 }
@@ -199,13 +219,21 @@ button.milestone {
   .roles {
     display: block;
   }
-  .milestone {
+  .milestone,
+  .roles .role-detail {
     width: 100%;
     padding: 0 0 24px 22px;
     border-left: 1px solid var(--white-14);
     position: relative;
   }
-  .milestone:last-child {
+  .roles .role-detail {
+    margin: 0;
+  }
+  .milestone[aria-expanded='true'] {
+    padding-bottom: 8px;
+  }
+  .milestone:last-child,
+  .role-detail:last-child {
     padding-bottom: 0;
   }
   .milestone small:first-child:after {
