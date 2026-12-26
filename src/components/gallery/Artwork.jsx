@@ -1,6 +1,19 @@
 import React from 'react';
 
 export default function Artwork({ project }) {
+  if (project.screenshot) {
+    return (
+      <div className={'art ' + project.tone}>
+        <img
+          className="project-screenshot"
+          alt={project.name + ' website preview'}
+          src={import.meta.env.BASE_URL + 'projects/' + project.screenshot}
+          decoding="async"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
   const counts = {
     list: 3,
     flow: 3,

@@ -157,3 +157,8 @@ body:has(.motion-toggle[aria-pressed='true']) .tech-group li:is(:hover, :focus, 
 body:has(.motion-toggle[aria-pressed='false']) .tech-group li img {
   animation: none;
 }
+@media (min-width: 581px) {
+  .tech-group ul:has(> :last-child:nth-child(7)) {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}

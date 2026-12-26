@@ -2,6 +2,7 @@ import { profiles } from './site';
 export const projects = [
   {
     name: 'Job Hunt',
+    screenshot: 'job-hunt.webp',
     category: 'AI · Web app',
     tone: 'mint',
     art: 'list',
@@ -13,6 +14,7 @@ export const projects = [
   },
   {
     name: 'Coworking AI',
+    screenshot: 'coworking-ai.webp',
     category: 'Collaboration · Web app',
     tone: 'violet',
     art: 'flow',
@@ -46,6 +48,7 @@ export const projects = [
   },
   {
     name: 'Banking App',
+    screenshot: 'bankify.webp',
     category: 'Fintech · Web app',
     tone: 'mint',
     art: 'bars',
@@ -87,5 +90,44 @@ export const projects = [
       'Reusable forms, modals, cards, alerts and loading indicators, with examples for each component.',
     url: `${profiles.github}/tuskinink_ui`,
     action: 'View source',
+  },
+  {
+    name: 'Nature Trips',
+    category: 'Travel · Website',
+    tone: 'mint',
+    art: 'nature',
+    screenshot: 'natours-ui.png',
+    stack: ['HTML5', 'Sass', 'CSS animations', 'Netlify'],
+    description:
+      'Explore guided tours and treks on a static travel site with animated headings, hover effects and layered photography.',
+    url: 'https://nature-trips.netlify.app/',
+    source: profiles.github + '/natours_ui',
+    action: 'Visit site',
+  },
+  {
+    name: 'House Buy',
+    category: 'Real estate · Website',
+    tone: 'peach',
+    art: 'house',
+    screenshot: 'house-buy.png',
+    stack: ['HTML5', 'Sass', 'CSS Grid', 'Netlify'],
+    description:
+      'Browse homes and real estate agents on a responsive property showcase. CSS Grid adapts the listings and photo gallery to smaller screens.',
+    url: 'https://house-buy.netlify.app/',
+    source: profiles.github + '/housebuy',
+    action: 'Visit site',
+  },
+  {
+    name: 'Resort Trips',
+    category: 'Travel · Website',
+    tone: 'violet',
+    art: 'resort',
+    screenshot: 'resort-trips.png',
+    stack: ['HTML5', 'Sass', 'Flexbox', 'Netlify'],
+    description:
+      'Preview a hotel’s rooms, amenities and guest reviews on a responsive hotel detail page built with Flexbox.',
+    url: 'https://resort-trips.netlify.app/',
+    source: profiles.github + '/HotelView',
+    action: 'Visit site',
   },
 ];

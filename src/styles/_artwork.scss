@@ -209,3 +209,9 @@
 .project-image .art {
   transition: filter 0.45s;
 }
+.project-screenshot {
+  width: 94%;
+  border-radius: 1.5cqw;
+  box-shadow: 0 3cqw 6cqw var(--black-60);
+  transform: perspective(100cqw) rotateY(-8deg) rotateZ(-4deg);
+}

@@ -250,3 +250,6 @@
     flex-direction: column;
   }
 }
+.project-details a + a {
+  margin-inline-start: 16px;
+}

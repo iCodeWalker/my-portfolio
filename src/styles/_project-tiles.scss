@@ -196,3 +196,25 @@
     }
   }
 }
+.tile-nature {
+  --tile-color: var(--mint-accent);
+}
+.tile-house {
+  --tile-color: var(--apricot);
+}
+.tile-resort {
+  --tile-color: var(--violet-accent);
+}
+.showcase .tile-nature span {
+  font:
+    italic bold 18cqw/0.94 Georgia,
+    serif;
+}
+.showcase .tile-house span {
+  text-transform: uppercase;
+  font-size: 13cqw;
+}
+.showcase .tile-resort span {
+  font-size: 17cqw;
+  transform: rotate(-6deg);
+}

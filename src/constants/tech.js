@@ -50,6 +50,7 @@ export const techGroups = [
       ['esbuild', 'esbuild'],
       ['supabase-icon', 'Supabase'],
       ['appwrite-icon', 'Appwrite'],
+      ['clerk-icon', 'Clerk'],
       ['stripe', 'Stripe'],
     ],
   ],

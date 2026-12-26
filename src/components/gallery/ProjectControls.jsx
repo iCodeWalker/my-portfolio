@@ -12,6 +12,11 @@ export default function ProjectControls({ last, selected, goTo, details, setDeta
       <a href={project.url} target="_blank" rel="noreferrer">
         {project.action} ↗
       </a>
+      {project.source && (
+        <a href={project.source} target="_blank" rel="noreferrer">
+          GitHub &#8599;
+        </a>
+      )}
       <button onClick={() => setDetails(false)}>Close ×</button>
     </div>
   ) : (
