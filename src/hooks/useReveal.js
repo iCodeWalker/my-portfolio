@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { reducedMotionQuery } from '../constants/site';
 
 export default function useReveal() {
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || matchMedia(reducedMotionQuery).matches) return;
+    if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

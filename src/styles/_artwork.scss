@@ -9,25 +9,12 @@
     radial-gradient(ellipse at 67% 62%, var(--soft), transparent 72%),
     linear-gradient(140deg, var(--slate), var(--deep));
 }
-.mint {
-  --accent: var(--mint-accent);
-  --soft: var(--mint-soft);
-  --deep: var(--mint-deep);
-}
-.violet {
-  --accent: var(--violet-accent);
-  --soft: var(--violet-soft);
-  --deep: var(--violet-deep);
-}
-.peach {
-  --accent: var(--peach-accent);
-  --soft: var(--peach-soft);
-  --deep: var(--peach-deep);
-}
-.blue {
-  --accent: var(--blue-accent);
-  --soft: var(--blue-soft);
-  --deep: var(--blue-deep);
+@each $tone in 'mint', 'violet', 'peach', 'blue', 'lavender', 'cyan', 'azure', 'gold', 'rose' {
+  .art.#{$tone} {
+    --soft: var(--#{$tone}-soft);
+    --deep: var(--#{$tone}-deep);
+    --accent: var(--#{$tone}-accent, var(--soft));
+  }
 }
 .art-grid {
   position: absolute;
@@ -170,8 +157,14 @@
 .project-image .art {
   height: 100%;
   min-height: 0;
-  background: radial-gradient(ellipse at center, var(--soft), var(--canvas) 75%);
-  filter: grayscale(0.65) brightness(0.55);
+  background:
+    radial-gradient(
+      ellipse at 34% 32%,
+      color-mix(in srgb, var(--soft) 52%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(ellipse at 68% 70%, var(--deep), transparent 62%), var(--canvas);
+  transition: filter 0.45s;
 }
 .project-image .art-grid {
   display: none;
@@ -204,10 +197,7 @@
   background: var(--deep);
 }
 .project-panel.moving .art {
-  filter: grayscale(0.2) brightness(0.85);
-}
-.project-image .art {
-  transition: filter 0.45s;
+  filter: grayscale(1) brightness(0.65);
 }
 .project-screenshot {
   width: 94%;

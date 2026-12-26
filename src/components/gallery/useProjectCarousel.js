@@ -7,7 +7,7 @@ export default function useProjectCarousel() {
   const stage = useRef(null);
   const [selected, setSelected] = useState(0);
   const [motion, setMotion] = useState(() => {
-    const saved = localStorage.getItem(motionKey);
+    const saved = sessionStorage.getItem(motionKey) ?? localStorage.getItem(motionKey);
     return saved === null ? !matchMedia(reducedMotionQuery).matches : saved === 'on';
   });
   const motionEnabled = useRef(motion);
@@ -232,6 +232,7 @@ export default function useProjectCarousel() {
     motionEnabled.current = !motion;
     setMotion(!motion);
     localStorage.setItem(motionKey, !motion ? 'on' : 'off');
+    sessionStorage.removeItem(motionKey);
   }
   return { track, stage, selected, goTo, motion, toggleMotion };
 }

@@ -4,7 +4,7 @@ export const projects = [
     name: 'Job Hunt',
     screenshot: 'job-hunt.webp',
     category: 'AI · Web app',
-    tone: 'mint',
+    tone: 'lavender',
     art: 'list',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI'],
     description:
@@ -16,7 +16,7 @@ export const projects = [
     name: 'Coworking AI',
     screenshot: 'coworking-ai.webp',
     category: 'Collaboration · Web app',
-    tone: 'violet',
+    tone: 'cyan',
     art: 'flow',
     stack: ['Next.js', 'React Flow', 'Liveblocks', 'Prisma'],
     description:
@@ -50,7 +50,7 @@ export const projects = [
     name: 'Banking App',
     screenshot: 'bankify.webp',
     category: 'Fintech · Web app',
-    tone: 'mint',
+    tone: 'azure',
     art: 'bars',
     stack: ['Next.js', 'Plaid', 'Dwolla', 'Appwrite'],
     description:
@@ -107,7 +107,7 @@ export const projects = [
   {
     name: 'House Buy',
     category: 'Real estate · Website',
-    tone: 'peach',
+    tone: 'gold',
     art: 'house',
     screenshot: 'house-buy.png',
     stack: ['HTML5', 'Sass', 'CSS Grid', 'Netlify'],
@@ -120,7 +120,7 @@ export const projects = [
   {
     name: 'Resort Trips',
     category: 'Travel · Website',
-    tone: 'violet',
+    tone: 'rose',
     art: 'resort',
     screenshot: 'resort-trips.png',
     stack: ['HTML5', 'Sass', 'Flexbox', 'Netlify'],

@@ -44,7 +44,7 @@
   animation-direction: reverse !important;
   animation-delay: -13s !important;
 }
-.project-tiles:hover .tile-track {
+.project-tiles:active .tile-track {
   animation-play-state: paused !important;
 }
 
